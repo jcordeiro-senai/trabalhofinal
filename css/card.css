@@ -1,0 +1,202 @@
+:root {
+    --carta-largura: 340px;
+    --sombra-escura: 0 12px 30px rgba(12, 21, 31, 0.274);
+}
+
+/* O cartão que mostra um Pokémon */
+.cartao-pokemon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 16px;
+    width: var(--carta-largura);
+    padding: 20px;
+    border-radius: 30px;
+    background: var(--branco);
+    box-shadow: var(--sombra-media);
+}
+
+.cartao-pokemon:hover {
+    box-shadow: var(--sombra-escura);
+}
+
+.numero-id,
+.pokemon-nome {
+    color: var(--azul-escuro);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.numero-id {
+    margin-right: 8px;
+}
+
+.numero-id::before {
+    content: "ID: ";
+}
+
+.pokemon-nome {
+    flex: 1;
+    text-transform: capitalize;
+}
+
+.imagem-pokemon {
+    width: 100%;
+    height: 210px;
+    padding: 10px;
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    background: var(--azul-claro);
+    object-fit: contain;
+    font-size: 12px;
+}
+
+/* As etiquetas com os tipos do Pokémon */
+.tipo-pokemon {
+    display: flex;
+    flex-basis: 100%;
+    justify-content: center;
+    gap: 12px;
+}
+
+.tipo-pokemon span {
+    flex: 1;
+    max-width: 150px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #8a8fa3;
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* Cor da borda do cartão, de acordo com o primeiro tipo */
+.cartao-pokemon.fire     { border-color: #e8542a; }
+.cartao-pokemon.water    { border-color: #3b8fd6; }
+.cartao-pokemon.grass    { border-color: #3f9b5c; }
+.cartao-pokemon.electric { border-color: #f7cd52; }
+.cartao-pokemon.ground   { border-color: #a8773f; }
+.cartao-pokemon.psychic  { border-color: #8a5cc0; }
+.cartao-pokemon.flying   { border-color: #7d9ff0; }
+.cartao-pokemon.bug      { border-color: #8cae1f; }
+.cartao-pokemon.rock     { border-color: #a89a5c; }
+.cartao-pokemon.ghost    { border-color: #5d5091; }
+.cartao-pokemon.dragon   { border-color: #ee5a5a; }
+.cartao-pokemon.dark     { border-color: #272727; }
+.cartao-pokemon.steel    { border-color: #7f95a8; }
+.cartao-pokemon.fairy    { border-color: #ef8fc9; }
+
+/* Cor da etiqueta, de acordo com o tipo */
+.tipo-pokemon .fire     { background: #e8542a; }
+.tipo-pokemon .water    { background: #3b8fd6; }
+.tipo-pokemon .grass    { background: #3f9b5c; }
+.tipo-pokemon .electric { background: #f7cd52; color: #5c4810; }
+.tipo-pokemon .ground   { background: #a8773f; }
+.tipo-pokemon .psychic  { background: #8a5cc0; }
+.tipo-pokemon .flying   { background: #7d9ff0; }
+.tipo-pokemon .bug      { background: #8cae1f; }
+.tipo-pokemon .rock     { background: #a89a5c; }
+.tipo-pokemon .ghost    { background: #5d5091; }
+.tipo-pokemon .dragon   { background: #ee5a5a; }
+.tipo-pokemon .dark     { background: #272727; }
+.tipo-pokemon .steel    { background: #7f95a8; }
+.tipo-pokemon .fairy    { background: #ef8fc9; }
+
+/* Altura e peso ficam lado a lado */
+.altura-pokemon,
+.peso-pokemon {
+    flex: 1 1 50%;
+    min-width: 0;
+    padding: 10px 6px;
+    border: 1px solid var(--borda);
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.altura-pokemon {
+    border-radius: 14px 0 0 14px;
+}
+
+.peso-pokemon {
+    border-left: 0;
+    border-radius: 0 14px 14px 0;
+}
+
+.altura-pokemon::before {
+    content: "Altura: ";
+    font-weight: 500;
+}
+
+.peso-pokemon::before {
+    content: "Peso: ";
+    font-weight: 500;
+}
+
+/* A grade que organiza os cartões na página */
+.grade-exemplos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.grade-exemplos .cartao-pokemon {
+    justify-self: center;
+    width: 100%;
+    max-width: 340px;
+}
+
+@media (max-width: 1100px) {
+    .grade-exemplos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    .grade-exemplos {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .cartao-pokemon {
+        padding: 16px;
+        border-width: 6px;
+    }
+
+    .altura-pokemon,
+    .peso-pokemon {
+        padding: 8px 4px;
+        font-size: 14px;
+        line-height: 1.3;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .altura-pokemon::before,
+    .peso-pokemon::before {
+        display: block;
+        color: var(--cinza);
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    :root {
+        --carta-largura: 300px;
+    }
+
+    .numero-id,
+    .pokemon-nome {
+        font-size: 21px;
+    }
+}
